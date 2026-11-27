@@ -1,0 +1,7 @@
+Flask==3.1.2
+Flask-Cors
+Pillow==12.3.0
+numpy==2.5.1
+opencv-python==5.0.0.93
+torch
+torchvision

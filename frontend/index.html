@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Skin Lesion Classification
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- ================================
+         Header
+    ================================= -->
+
+    <header class="header">
+
+        <div class="container header-content">
+
+            <div class="brand">
+                <h1>
+                    SkinAI
+                </h1>
+
+                <span>
+                    Skin Lesion Classification
+                </span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================================
+         Main Content
+    ================================= -->
+
+    <main class="container">
+
+        <!-- Introduction -->
+
+        <section class="intro">
+
+            <h2>
+                AI-Assisted Skin Lesion Analysis
+            </h2>
+
+            <p>
+                Upload a skin image and provide optional
+                information about the reported symptoms.
+                The system uses a deep learning model to
+                classify the image and generate a Grad-CAM
+                visualization.
+            </p>
+
+        </section>
+
+
+        <!-- ================================
+             Analysis Form
+        ================================= -->
+
+        <section class="card">
+
+            <h2>
+                1. Upload Skin Image
+            </h2>
+
+            <p class="section-description">
+                Supported formats: JPG, JPEG, PNG and WEBP.
+                Maximum file size: 10 MB.
+            </p>
+
+
+            <!-- File Input -->
+
+            <div class="upload-area">
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept=".jpg,.jpeg,.png,.webp"
+                >
+
+                <label
+                    for="imageInput"
+                    class="upload-label"
+                >
+
+                    <span class="upload-icon">
+                        +
+                    </span>
+
+                    <span>
+                        Choose an image
+                    </span>
+
+                    <small>
+                        or drag and drop here
+                    </small>
+
+                </label>
+
+            </div>
+
+
+            <!-- Image Preview -->
+
+            <div
+                id="previewContainer"
+                class="preview-container hidden"
+            >
+
+                <h3>
+                    Image Preview
+                </h3>
+
+                <img
+                    id="imagePreview"
+                    src=""
+                    alt="Selected skin image"
+                >
+
+                <button
+                    type="button"
+                    id="removeImageButton"
+                    class="secondary-button"
+                >
+                    Remove Image
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================
+             Clinical Questions
+        ================================= -->
+
+        <section class="card">
+
+            <h2>
+                2. Clinical Context
+            </h2>
+
+            <p class="section-description">
+
+                These questions provide additional
+                contextual information. They do not
+                change the image classifier's prediction.
+
+            </p>
+
+
+            <div class="questions">
+
+
+                <!-- Sudden onset -->
+
+                <div class="question">
+
+                    <label>
+                        Did the skin problem appear suddenly?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="sudden_onset"
+                                value="true"
+                            >
+                            Yes
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="sudden_onset"
+                                value="false"
+                                checked
+                            >
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Itching -->
+
+                <div class="question">
+
+                    <label>
+                        Is there intense itching?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="intense_itching"
+                                value="true"
+                            >
+                            Yes
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="intense_itching"
+                                value="false"
+                                checked
+                            >
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Rapid spreading -->
+
+                <div class="question">
+
+                    <label>
+                        Is the affected area spreading rapidly?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="rapid_spreading"
+                                value="true"
+                            >
+                            Yes
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="rapid_spreading"
+                                value="false"
+                                checked
+                            >
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Widespread -->
+
+                <div class="question">
+
+                    <label>
+                        Is the skin involvement widespread?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="widespread"
+                                value="true"
+                            >
+                            Yes
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="widespread"
+                                value="false"
+                                checked
+                            >
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Cosmetic -->
+
+                <div class="question">
+
+                    <label>
+                        Have you recently used a new cosmetic
+                        or skincare product?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="new_cosmetic"
+                                value="true"
+                            >
+                            Yes
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="new_cosmetic"
+                                value="false"
+                                checked
+                            >
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Medicine -->
+
+                <div class="question">
+
+                    <label>
+                        Have you recently started a new medicine?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="new_medicine"
+                                value="true"
+                            >
+                            Yes
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="new_medicine"
+                                value="false"
+                                checked
+                            >
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Food/environment -->
+
+                <div class="question">
+
+                    <label>
+                        Was there a recent food or environmental
+                        exposure?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="new_food_or_environment"
+                                value="true"
+                            >
+                            Yes
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="new_food_or_environment"
+                                value="false"
+                                checked
+                            >
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Breathing -->
+
+                <div class="question warning-question">
+
+                    <label>
+                        Are you experiencing breathing difficulty?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="breathing_difficulty"
+                                value="true"
+                            >
+                            Yes
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="breathing_difficulty"
+                                value="false"
+                                checked
+                            >
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Facial swelling -->
+
+                <div class="question warning-question">
+
+                    <label>
+                        Is there facial swelling?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="facial_swelling"
+                                value="true"
+                            >
+                            Yes
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="facial_swelling"
+                                value="false"
+                                checked
+                            >
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Blistering -->
+
+                <div class="question warning-question">
+
+                    <label>
+                        Is there blistering or significant
+                        skin peeling?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="blistering_or_skin_peeling"
+                                value="true"
+                            >
+                            Yes
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="blistering_or_skin_peeling"
+                                value="false"
+                                checked
+                            >
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================
+             Analyze Button
+        ================================= -->
+
+        <section class="analyze-section">
+
+            <button
+                id="analyzeButton"
+                class="primary-button"
+                type="button"
+            >
+
+                Analyze Image
+
+            </button>
+
+
+            <div
+                id="loading"
+                class="loading hidden"
+            >
+
+                <div class="spinner"></div>
+
+                <p>
+                    Analyzing image...
+                </p>
+
+                <small>
+                    Generating prediction and Grad-CAM
+                    visualization.
+                </small>
+
+            </div>
+
+
+            <div
+                id="errorMessage"
+                class="error-message hidden"
+            ></div>
+
+        </section>
+
+
+        <!-- ================================
+             Results
+        ================================= -->
+
+        <section
+            id="results"
+            class="results hidden"
+        >
+
+            <h2>
+                Analysis Results
+            </h2>
+
+
+            <!-- Prediction -->
+
+            <div class="card result-card">
+
+                <h3>
+                    Model Prediction
+                </h3>
+
+                <div
+                    id="predictionName"
+                    class="prediction-name"
+                >
+                    —
+                </div>
+
+                <p id="predictionDescription">
+                    —
+                </p>
+
+
+                <div class="confidence">
+
+                    <div class="confidence-header">
+
+                        <span>
+                            Model Confidence
+                        </span>
+
+                        <strong id="confidenceValue">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="confidence-bar">
+
+                        <div
+                            id="confidenceFill"
+                            class="confidence-fill"
+                        ></div>
+
+                    </div>
+
+                    <span
+                        id="confidenceLevel"
+                        class="confidence-level"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Grad-CAM -->
+
+            <div class="card">
+
+                <h3>
+                    Grad-CAM Visualization
+                </h3>
+
+                <p class="section-description">
+
+                    The visualization highlights image
+                    regions that contributed to the model's
+                    prediction.
+
+                </p>
+
+
+                <div class="gradcam-grid">
+
+                    <div class="gradcam-item">
+
+                        <h4>
+                            Original
+                        </h4>
+
+                        <img
+                            id="originalImage"
+                            src=""
+                            alt="Original image"
+                        >
+
+                    </div>
+
+
+                    <div class="gradcam-item">
+
+                        <h4>
+                            Heatmap
+                        </h4>
+
+                        <img
+                            id="heatmapImage"
+                            src=""
+                            alt="Grad-CAM heatmap"
+                        >
+
+                    </div>
+
+
+                    <div class="gradcam-item">
+
+                        <h4>
+                            Overlay
+                        </h4>
+
+                        <img
+                            id="overlayImage"
+                            src=""
+                            alt="Grad-CAM overlay"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Probabilities -->
+
+            <div class="card">
+
+                <h3>
+                    Class Probabilities
+                </h3>
+
+                <div
+                    id="probabilities"
+                    class="probabilities"
+                ></div>
+
+            </div>
+
+
+            <!-- Clinical Context -->
+
+            <div class="card">
+
+                <h3>
+                    Clinical Context
+                </h3>
+
+                <div
+                    id="clinicalContext"
+                    class="clinical-context"
+                ></div>
+
+            </div>
+
+
+            <!-- Disclaimer -->
+
+            <div class="disclaimer">
+
+                <strong>
+                    Important
+                </strong>
+
+                <p>
+
+                    This system is an academic research
+                    prototype. Its predictions are generated
+                    by a machine learning model and should not
+                    be considered a medical diagnosis.
+
+                    Please consult a qualified healthcare
+                    professional for medical evaluation.
+
+                </p>
+
+            </div>
+
+
+            <!-- Analyze another -->
+
+            <button
+                id="newAnalysisButton"
+                class="secondary-button"
+                type="button"
+            >
+                Analyze Another Image
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================
+         Footer
+    ================================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                SkinAI — Academic Deep Learning Project
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
